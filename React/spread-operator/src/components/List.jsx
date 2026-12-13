@@ -2,7 +2,11 @@ import React from "react";
 
 const List = (props) => {
     return (
-        <li>{props.text}</li>
+        <div onClick={() => props.onChecked(props.index)}>
+            <li>
+                {props.text}
+            </li>
+        </div>
     );
 }
 

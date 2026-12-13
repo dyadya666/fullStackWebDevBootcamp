@@ -16,6 +16,10 @@ function App() {
     }
   };
 
+  const deleteItem = (itemIndex) => {
+    setItems((prevItems) => prevItems.filter((_, index) => index !== itemIndex));
+  };
+
   return (
     <div className="container">
       <div className="heading">
@@ -30,8 +34,13 @@ function App() {
       <div>
         <ul>
           {items.map((item, index) => (
-            <List key={index} text={item} />
-          ))}
+            <List
+              key={index}
+              index={index}
+              text={item}
+              onChecked={deleteItem}
+            />
+            ))}
         </ul>
       </div>
     </div>
