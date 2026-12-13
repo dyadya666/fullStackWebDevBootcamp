@@ -8,3 +8,6 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+//Challenge. Render all the notes inside notes.js as a seperate Note
+//component.
