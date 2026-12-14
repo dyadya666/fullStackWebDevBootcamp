@@ -20,6 +20,9 @@ function App() {
           key={note.id}
           title={note.title}
           content={note.content}
+          onDelete={() => {
+            setNotes((prevNotes) => prevNotes.filter((n) => n.id !== note.id));
+          }}
         />
       ))}
       <Footer />
