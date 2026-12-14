@@ -1,18 +1,13 @@
 import React, { useState } from "react";
 import List from "./List";
+import InputArea from "./InputArea";
 
 function App() {
-  const [inputValue, setInputValue] = useState("");
   const [items, setItems] = useState([]);
 
-  const handleInputChange = (e) => {
-    setInputValue(e.target.value);
-  };
-
-  const handleAddItem = () => {
+  const handleAddItem = (inputValue) => {
     if (inputValue.trim() !== "") {
       setItems([...items, inputValue]);
-      setInputValue("");
     }
   };
 
@@ -25,12 +20,9 @@ function App() {
       <div className="heading">
         <h1>To-Do List</h1>
       </div>
-      <div className="form">
-        <input type="text" value={inputValue} onChange={handleInputChange} />
-        <button onClick={handleAddItem}>
-          <span>Add</span>
-        </button>
-      </div>
+      <InputArea
+        onAddItem={handleAddItem}
+      />
       <div>
         <ul>
           {items.map((item, index) => (
