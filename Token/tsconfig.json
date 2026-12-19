@@ -5,6 +5,7 @@
     "allowJs": true,           /* Allow javascript files to be compiled. */
     "jsx": "react",            /* Specify JSX code generation: 'preserve', 'react-native', or 'react'. */
     "rootDir": "./src",        /* Specify the root directory of input files. Use to control the output directory structure with --outDir. */
+    "outDir": "./dist",         /* Write emitted files outside the source tree. */
     "noEmit": false,            /* Do not emit outputs. */
   },
   "include": ["src/**/*"],
