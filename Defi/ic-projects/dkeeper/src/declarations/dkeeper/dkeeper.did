@@ -1,0 +1,10 @@
+type Note = 
+ record {
+   content: text;
+   title: text;
+ };
+service : {
+  createNote: (titleText: text, contentText: text) -> ();
+  readNotes: () -> (vec Note) query;
+  removeNote: (id: nat) -> ();
+}
