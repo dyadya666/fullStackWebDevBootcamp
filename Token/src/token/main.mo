@@ -27,4 +27,16 @@ persistent actor Token {
   public query func getSymbol() : async Text {
     return symbol;
   };
+
+  public shared(msg) func payOut() : async Text {
+    let caller = msg.caller;
+    Debug.print(debug_show(caller));
+    if (balances.get(caller) == null) {
+        let amount = 10000;
+        balances.put(caller, amount);
+      return "Payed Out";
+    } else {
+      return "Already Claimed"
+    }
+  };
 };

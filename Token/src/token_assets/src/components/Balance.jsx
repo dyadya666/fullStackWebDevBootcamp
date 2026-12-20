@@ -22,7 +22,6 @@ function Balance() {
     const balance = await token.balanceOf(principal);
     setBalance(balance.toLocaleString());
     setIsHidden(false);
-    console.log(`Balance for ${principal}: ${balance}`);
   }
 
 
