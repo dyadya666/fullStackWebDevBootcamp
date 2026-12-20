@@ -33,10 +33,34 @@ persistent actor Token {
     Debug.print(debug_show(caller));
     if (balances.get(caller) == null) {
         let amount = 10000;
-        balances.put(caller, amount);
+        let result = await transfer(caller, amount);
       return "Payed Out";
     } else {
       return "Already Claimed"
     }
+  };
+
+  public shared(msg) func transfer(to: Principal, amount: Nat) : async Text {
+    let fromBalance = await balanceOf(msg.caller);
+    if (fromBalance > amount) {
+      let newFromBalance : Nat = fromBalance - amount;
+      balances.put(msg.caller, newFromBalance);
+
+      let toBalance = await balanceOf(to);
+      let newToBalance = toBalance + amount;
+      balances.put(to, newToBalance);
+
+      return "Success";
+    } else {
+      return "Insufficient Funds"
+    }    
+  };
+
+  system func preupgrade() {
+    balanceEntries := Iter.toArray(balances.entries());
+  };
+
+  system func postupgrade() {
+    balances := HashMap.fromIter<Principal, Nat>(balanceEntries.vals(), 1, Principal.equal, Principal.hash);
   };
 };

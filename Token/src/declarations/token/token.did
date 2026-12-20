@@ -2,4 +2,5 @@ service : {
   balanceOf: (who: principal) -> (nat) query;
   getSymbol: () -> (text) query;
   payOut: () -> (text);
+  transfer: (to: principal, amount: nat) -> (text);
 }
