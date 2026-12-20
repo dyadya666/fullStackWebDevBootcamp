@@ -1,3 +1,4 @@
 service : {
-  greet: () -> (text) query;
+  balanceOf: (who: principal) -> (nat) query;
+  getSymbol: () -> (text) query;
 }

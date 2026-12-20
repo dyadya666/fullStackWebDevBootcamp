@@ -8,8 +8,8 @@ persistent actor Token {
     let totalSupply : Nat = 1000000000000000;
     let symbol : Text = "CHP";
 
-    private stable var balanceEntries : [(Principal, Nat)] = [];
-    private var balances = HashMap.HashMap<Principal, Nat>(1, Principal.equal, Principal.hash);
+    private var balanceEntries : [(Principal, Nat)] = [];
+    private transient var balances = HashMap.HashMap<Principal, Nat>(1, Principal.equal, Principal.hash);
     if (balances.size() < 1) {
         balances.put(owner, totalSupply);
     };
@@ -24,4 +24,7 @@ persistent actor Token {
     return balance;
   };
 
+  public query func getSymbol() : async Text {
+    return symbol;
+  };
 };
