@@ -29,7 +29,7 @@ function initCanisterEnv() {
 
   return Object.entries(canisterConfig).reduce((prev, current) => {
     const [canisterName, canisterDetails] = current;
-    prev[canisterName.toUpperCase() + "_CANISTER_ID"] =
+    prev["CANISTER_ID_" + canisterName.toUpperCase()] =
       canisterDetails[network];
     return prev;
   }, {});
@@ -98,6 +98,7 @@ module.exports = {
     }),
     new webpack.EnvironmentPlugin({
       NODE_ENV: "development",
+      DFX_NETWORK: "local",
       ...canisterEnvVariables,
     }),
     new webpack.ProvidePlugin({
@@ -110,6 +111,9 @@ module.exports = {
     historyApiFallback: true,
     proxy: {
       "/api": {
+        static: {
+          directory: path.join(__dirname, "src/nft_assets/assets"),
+        },
         target: "http://localhost:8000",
         changeOrigin: true,
         pathRewrite: {
