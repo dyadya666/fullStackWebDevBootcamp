@@ -1,2 +1,3 @@
 service : {
+  mint: (imgData: vec nat8, name: text) -> (principal);
 }
